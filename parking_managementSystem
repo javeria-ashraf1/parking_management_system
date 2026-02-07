@@ -1,0 +1,60 @@
+class ParkingSystem:
+    def __init__(self):
+        self.vehicles = {}
+        self.menu()
+
+    def menu(self):
+        while True:
+            choice = input("""
+------ PARKING MANAGEMENT SYSTEM ------
+1. Park Vehicle
+2. Remove Vehicle
+3. View Parked Vehicles
+4. Exit
+---------------------------------------
+Enter your choice: """)
+
+            if choice == "1":
+                self.park_vehicle()
+            elif choice == "2":
+                self.remove_vehicle()
+            elif choice == "3":
+                self.view_vehicles()
+            elif choice == "4":
+                print("Parking System Closed 🚗")
+                break
+            else:
+                print("Invalid choice! Try again.\n")
+
+    def park_vehicle(self):
+        number = input("Enter Vehicle Number: ")
+        owner = input("Enter Owner Name: ")
+
+        if number in self.vehicles:
+            print("Vehicle already parked!\n")
+        else:
+            self.vehicles[number] = owner
+            print("Vehicle parked successfully ✅\n")
+
+    def remove_vehicle(self):
+        number = input("Enter Vehicle Number: ")
+
+        if number in self.vehicles:
+            del self.vehicles[number]
+            print("Vehicle removed successfully 🚘\n")
+        else:
+            print("Vehicle not found!\n")
+
+    def view_vehicles(self):
+        if len(self.vehicles) == 0:
+            print("No vehicles parked.\n")
+            return
+
+        print("\n--- Parked Vehicles ---")
+        for number, owner in self.vehicles.items():
+            print("Vehicle No:", number, "| Owner:", owner)
+        print()
+
+
+# Object creation
+obj = ParkingSystem()
