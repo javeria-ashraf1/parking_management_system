@@ -41,7 +41,7 @@ Enter your choice: """)
 
         if number in self.vehicles:
             del self.vehicles[number]
-            print("Vehicle removed successfully 🚘\n")
+            print("Vehicle removed successfully \n")
         else:
             print("Vehicle not found!\n")
 
@@ -57,4 +57,5 @@ Enter your choice: """)
 
 
 # Object creation
+
 obj = ParkingSystem()
